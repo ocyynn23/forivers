@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hallo, River</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Latar glow biru yang bergerak -->
+<div class="bg" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="cursor-glow" id="glow" aria-hidden="true"></div>
+
+<main id="app">
+
+  <!-- OPENING -->
+  <section class="scene active" id="opening">
+    <div class="floaters" id="floaters" aria-hidden="true"></div>
+    <div class="pill glow-ring" id="pill">
+      <span class="orbmark"></span>
+      <span class="typed" id="typed"></span><span class="caret"></span>
+    </div>
+    <button class="next glass" id="nextBtn">Next <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </section>
+
+  <!-- SLIDE 1 : GALERI LAGU (digeser manual) -->
+  <section class="scene" id="music">
+    <div class="tools glass"><i class="t-pen"></i><i class="t-heart"></i><i class="t-user"></i></div>
+    <button class="arrow left glass" id="mPrev" aria-label="Sebelumnya"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="arrow right glass" id="mNext" aria-label="Berikutnya"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <div class="stage" id="mStage"></div>
+    <div class="artist glass glow-ring" id="mPill">
+      <div class="av" id="mAv"></div>
+      <div class="mi"><b id="mName"></b><small id="mSub"></small></div>
+      <span class="rc" id="rcPrev"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span>
+      <span class="rc"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg></span>
+      <span class="rc" id="rcNext"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span>
+      <i class="pb"><i id="pbar"></i></i>
+    </div>
+  </section>
+
+  <!-- SLIDE 2 : GALERI FOTO -->
+  <section class="scene" id="gallery">
+    <div class="topbar glass"><span class="lock"></span><span>Hallo, River</span></div>
+    <div class="tools glass"><i class="t-pen"></i><i class="t-heart"></i><i class="t-user"></i></div>
+    <button class="arrow left glass" id="prev" aria-label="Sebelumnya"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="arrow right glass" id="next" aria-label="Berikutnya"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <div class="stage" id="stage"></div>
+    <div class="dots" id="dots"></div>
+  </section>
+
+  <!-- CALL (halaman sela) -->
+  <section class="scene" id="call">
+    <div class="callbg"><div class="avatar big" id="callAv"></div><i class="pulse"></i><i class="pulse p2"></i></div>
+    <video id="cv" playsinline muted loop preload="auto"></video>
+    <div class="calltop glass"><b>Shaka</b><span id="ctime">00:00</span></div>
+    <div class="ctrl">
+      <button class="cb" data-t><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2l5-3v12l-5-3v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></button>
+      <button class="cb" data-t><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11z"/></svg></button>
+      <button class="cb end" id="endCall"><svg viewBox="0 0 24 24"><path d="M12 9c-3 0-6 1-8 3l1.5 2.5 3-1v-2.2c1.1-.4 2.3-.6 3.5-.6s2.4.2 3.5.6v2.2l3 1L20 12c-2-2-5-3-8-3z"/></svg></button>
+      <button class="cb" data-t><svg viewBox="0 0 24 24"><path d="M9 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-3 0-7 1.5-7 4v2h14v-2c0-2.5-4-4-7-4zm9-5V6h-2v3h-3v2h3v3h2v-3h3V9z"/></svg></button>
+      <button class="cb" data-t><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
+    </div>
+  </section>
+
+  <!-- SLIDE 3 : iMESSAGE -->
+  <section class="scene" id="chat">
+    <div class="chatwrap">
+      <header class="chead">
+        <button class="back glass"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><b>190</b></button>
+        <div class="who"><div class="avatar" id="chatAv"></div><span class="glass">Shaka <i>›</i></span></div>
+        <button class="x glass" id="closeApp" aria-label="Tutup"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </header>
+      <div class="msgs" id="msgs"><div class="stamp" id="stamp"></div></div>
+      <div class="composer">
+        <span class="plus glass"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+        <div class="field glass"><span id="typedMsg" class="ph">iMessage</span><i class="sendb" id="sendb"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></i></div>
+      </div>
+      <div class="kb" id="kb"></div>
+    </div>
+  </section>
+</main>
+
+<div class="player" id="player"><div id="spEmbed"></div></div>
+
+<!-- AIRDROP -->
+<div class="modal" id="airdrop">
+  <div class="dialog air glow-ring">
+    <h3>AirDrop</h3>
+    <p>Shaka would like to share a photo</p>
+    <div class="photo" id="airPhoto"></div>
+    <div class="btns"><button id="airNo">Decline</button><button id="airYes" class="bold">Accept</button></div>
+  </div>
+</div>
+
+<!-- ALERT -->
+<div class="modal" id="alert">
+  <div class="dialog alert glow-ring">
+    <h3>Alert</h3>
+    <p>Hold on! Hit Accept first to keep going</p>
+    <div class="btns one"><button id="alertOk" class="bold">Ok</button></div>
+  </div>
+</div>
+
+<!-- LOW BATTERY -->
+<div class="modal" id="battery">
+  <div class="dialog alert glow-ring">
+    <h3>Low Battery</h3>
+    <p>5% battery remaining.</p>
+    <div class="btns one"><button id="batOk" class="bold">Close</button></div>
+  </div>
+</div>
+
+<!-- INCOMING CALL (dari atas) -->
+<div class="toast call glass" id="incall">
+  <div class="avatar" id="inAv"></div>
+  <div class="meta"><b>Shaka</b><span>Incoming call</span></div>
+  <button class="rb red" id="decline" aria-label="Tolak"><svg viewBox="0 0 24 24"><path d="M12 9c-3 0-6 1-8 3l1.5 2.5 3-1v-2.2c1.1-.4 2.3-.6 3.5-.6s2.4.2 3.5.6v2.2l3 1L20 12c-2-2-5-3-8-3z"/></svg></button>
+  <button class="rb green" id="accept" aria-label="Angkat"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg></button>
+</div>
+
+<!-- NOTIF CHAT (dari atas) -->
+<div class="toast notif glass" id="notif">
+  <div class="avatar" id="nfAv"></div>
+  <div class="meta"><b>Shaka</b><span>ANGKAT COOO</span></div><small>now</small>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
